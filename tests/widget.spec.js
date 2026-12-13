@@ -106,6 +106,9 @@ test('teclado, foco e rolagem em tela pequena', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 320 });
   await page.goto(origin + '/examples/index.html');
   const trigger = page.getByRole('button', { name: 'Preferências de acessibilidade' });
+  const triggerBounds = await trigger.boundingBox();
+  expect(triggerBounds.y + triggerBounds.height / 2).toBeCloseTo(160);
+  expect(320 - triggerBounds.x - triggerBounds.width).toBeCloseTo(16);
   await trigger.focus();
   await page.keyboard.press('Enter');
   const panel = page.getByRole('dialog');
@@ -116,7 +119,7 @@ test('teclado, foco e rolagem em tela pequena', async ({ page }) => {
   }
   const bounds = await panel.boundingBox();
   expect(bounds.x).toBeGreaterThanOrEqual(0);
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
+  expect(bounds.x + bounds.width).toBeLessThan(triggerBounds.x);
   expect(bounds.y).toBeGreaterThanOrEqual(0);
   expect(bounds.y + bounds.height).toBeLessThanOrEqual(320);
   expect(await panel.evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);

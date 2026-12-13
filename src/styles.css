@@ -12,7 +12,13 @@
   font: 400 max(14px, .875rem)/1.5 system-ui, sans-serif;
 }
 
-.left {
+.center-right {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.bottom-left {
   right: auto;
   left: max(16px, env(safe-area-inset-left));
 }
@@ -109,7 +115,17 @@ section {
   box-shadow: 0 8px 32px #17233840;
 }
 
-.left section {
+.center-right section {
+  top: 50%;
+  bottom: auto;
+  right: 64px;
+  transform: translateY(-50%);
+  width: min(340px, calc(100vw - 96px - env(safe-area-inset-right) - env(safe-area-inset-left)));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom)));
+}
+
+.bottom-left section {
   left: 0;
   right: auto;
 }

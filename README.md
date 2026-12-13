@@ -31,7 +31,7 @@ Para atualizar, faça as alterações em `src/`, atualize a versão em `package.
 <script
   src="assets/accessibility.min.js"
   data-color="#1456BC"
-  data-position="bottom-right"
+  data-position="center-right"
   data-language="pt-BR"
   defer>
 </script>
@@ -42,7 +42,7 @@ Para atualizar, faça as alterações em `src/`, atualize a versão em `package.
 | Atributo opcional | Valores | Padrão |
 | --- | --- | --- |
 | `data-color` | Hexadecimal de seis dígitos | `#1456BC` |
-| `data-position` | `bottom-right` ou `bottom-left` | `bottom-right` |
+| `data-position` | `center-right` (meio da lateral direita), `bottom-right` (canto inferior direito) ou `bottom-left` (canto inferior esquerdo) | `center-right` |
 | `data-language` | `pt-BR` | `pt-BR` |
 
 Valores ausentes ou inválidos usam o padrão. As preferências ficam no navegador e são compartilhadas por páginas da mesma origem. Se o `localStorage` estiver indisponível, funcionam em memória durante a visita.

@@ -45,7 +45,8 @@ function mount() {
 
   const color = /^#[0-9a-f]{6}$/i.test(data.color) ? data.color : '#1456BC';
   uiStyle.textContent = css + `:host{--aw-accent:${color};--aw-icon:${foreground(color)}}`;
-  const position = data.position === 'bottom-left' ? 'left' : 'right';
+  const positions = ['center-right', 'bottom-right', 'bottom-left'];
+  const position = positions.includes(data.position) ? data.position : 'center-right';
 
   const title = element('h2', { id: 'aw-title' }, 'Acessibilidade');
   const panel = element('section', {
