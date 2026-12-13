@@ -1,3 +1,13 @@
+# Changelog do Accessibility Widget
+
+## 0.1.0-beta
+
+- Painel em português com aumento e redução de texto, contraste, destaque de links, redução de animações e restauração.
+- Inicialização automática, Shadow DOM, preferências locais e configuração por atributos HTML.
+- Bundle independente, demonstração HTML e testes automatizados no Chromium.
+
+## Histórico do Accessify
+
 # Changelog
 
 All notable changes to Accessify will be documented in this file.
