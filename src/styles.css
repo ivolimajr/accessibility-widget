@@ -1,0 +1,158 @@
+:host {
+  all: initial;
+  color-scheme: light;
+}
+
+.widget {
+  position: fixed;
+  z-index: 2147483000;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(16px, env(safe-area-inset-right));
+  color: #172338;
+  font: 400 max(14px, .875rem)/1.5 system-ui, sans-serif;
+}
+
+.left {
+  right: auto;
+  left: max(16px, env(safe-area-inset-left));
+}
+
+button {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #6c788c;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+button svg {
+  flex: 0 0 auto;
+}
+
+button:hover {
+  background: #eef3fa;
+}
+
+button:focus-visible {
+  outline: 2px solid #172338;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+button[aria-pressed="true"] {
+  border-color: #123d88;
+  background: #e5efff;
+  color: #123d88;
+  font-weight: 650;
+}
+
+button[aria-pressed="true"]::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 10px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+button[aria-disabled="true"] {
+  color: #526077;
+  background: #f0f2f5;
+  cursor: default;
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: var(--aw-icon);
+  background: var(--aw-accent);
+  border: 2px solid currentColor;
+  outline: 1px solid #172338;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px #17233845;
+}
+
+.trigger:hover {
+  background: var(--aw-accent);
+}
+
+.trigger svg {
+  width: 26px;
+  height: 26px;
+}
+
+section {
+  position: absolute;
+  bottom: 64px;
+  right: 0;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 98px);
+  max-height: calc(100dvh - 98px - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid #78869a;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 32px #17233840;
+}
+
+.left section {
+  left: 0;
+  right: auto;
+}
+
+header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.close {
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px;
+}
+
+.status {
+  margin: 10px 0 6px;
+  font-weight: 550;
+}
+
+.size {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size button {
+  flex: 1 1 120px;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.reset {
+  width: 100%;
+}
