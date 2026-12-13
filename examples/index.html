@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonstração do Accessibility Widget</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; color: #182944; background: #eef4fb; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 44rem; margin: auto; padding: 1.25rem 1.25rem 5rem; }
+    section { margin: 1rem 0; padding: 1rem; border: 1px solid #8694a8; border-radius: .75rem; background: white; }
+    h1 { font-size: 2rem; }
+    h2 { margin-top: 0; font-size: 1.25rem; }
+    p { overflow-wrap: anywhere; }
+    .small { font-size: .875rem; color: #4c586b; }
+    .fixed { font-size: 15px; color: #79330c; }
+    a { color: #144b97; }
+    .sample { background: #163354; color: #fff; padding: .5rem; }
+    img { display: block; max-width: 100%; height: auto; }
+    th, td { border-bottom: 1px solid #8694a8; padding: .25rem .5rem; text-align: left; }
+    input, button { font: inherit; max-width: 100%; }
+    .motion { display: inline-block; padding: .4rem; animation: slide 1.5s ease-in-out infinite alternate; }
+    @keyframes slide { to { transform: translateX(24px); } }
+    @media (prefers-reduced-motion: reduce) { .motion { animation: none; } }
+  </style>
+  <script src="../dist/accessibility.min.js" data-color="#1456BC" data-position="bottom-right" data-language="pt-BR" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Preferências de acessibilidade</h1>
+    <p id="sample" style="color: #182944">Abra o botão flutuante para personalizar esta página.</p>
+    <section>
+      <h2>Texto, links e cores</h2>
+      <p class="small">Texto pequeno em unidade relativa.</p>
+      <p class="fixed">Texto definido em pixels, para comparação.</p>
+      <p class="sample">Texto claro sobre um fundo escuro.</p>
+      <a href="#formulario">Ir para o formulário</a>
+    </section>
+    <section id="formulario">
+      <h2>Formulário</h2>
+      <form method="get">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" autocomplete="name">
+        <button type="reset">Limpar formulário</button>
+      </form>
+    </section>
+    <section>
+      <h2>Imagem e tabela</h2>
+      <img width="160" height="70" alt="Sol amarelo sobre montanhas azuis" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 70'%3E%3Crect width='160' height='70' fill='%23e1eeff'/%3E%3Ccircle cx='116' cy='22' r='12' fill='%23eaaa27'/%3E%3Cpath d='M0 70 47 13 96 70 134 32 160 70Z' fill='%233b5e8a'/%3E%3C/svg%3E">
+      <table>
+        <caption>Materiais da demonstração</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Quantidade</th></tr></thead>
+        <tbody><tr><td>Imagem</td><td>1</td></tr><tr><td>Formulário</td><td>1</td></tr></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Movimento</h2>
+      <div class="motion">Elemento animado</div>
+    </section>
+  </main>
+</body>
+</html>
